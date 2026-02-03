@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List — Gestion des tâches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="app-title">ToDo List</h1>
+            <p class="app-subtitle">Gérez vos tâches simplement</p>
+            <form id="add-task-form" class="add-form">
+                <div class="form-row-main">
+                    <input 
+                        type="text" 
+                        id="task-input" 
+                        placeholder="Ajouter une nouvelle tâche..." 
+                        autocomplete="off"
+                        maxlength="100"
+                    >
+                    <button type="submit" id="add-btn">Ajouter</button>
+                </div>
+                <div class="time-range-block">
+                    <span class="time-range-title">
+                        <svg class="time-range-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        Plage horaire
+                    </span>
+                    <div class="form-row-time">
+                        <label class="time-field">
+                            <span class="time-field-label">Début</span>
+                            <input type="time" id="start-time" class="time-input" aria-label="Heure de début de la tâche">
+                        </label>
+                        <span class="time-sep" aria-hidden="true">à</span>
+                        <label class="time-field">
+                            <span class="time-field-label">Fin</span>
+                            <input type="time" id="end-time" class="time-input" aria-label="Heure de fin de la tâche">
+                        </label>
+                    </div>
+                    <p class="form-hint">Notifications à l’heure de début et à l’heure de fin. Acceptez les notifications du navigateur et gardez l’onglet ouvert.</p>
+                </div>
+            </form>
+        </header>
+
+        <section class="toolbar">
+            <div class="filters" role="tablist" aria-label="Filtrer les tâches">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Toutes</button>
+                <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Actives</button>
+                <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Terminées</button>
+            </div>
+            <div class="search-box">
+                <input 
+                    type="search" 
+                    id="search-input" 
+                    placeholder="Rechercher une tâche..." 
+                    autocomplete="off"
+                    aria-label="Rechercher dans les tâches"
+                    class="search-input"
+                >
+            </div>
+        </section>
+
+        <div class="task-list-wrapper">
+            <span class="list-label" aria-hidden="true">Tâches</span>
+            <ul id="task-list"></ul>
+        </div>
+
+        <div class="pagination" id="pagination">
+            <button type="button" class="pagination-btn" id="prev-page" aria-label="Page précédente">‹ Précédent</button>
+            <span class="pagination-info" id="pagination-info">Page 1 / 1</span>
+            <button type="button" class="pagination-btn" id="next-page" aria-label="Page suivante">Suivant ›</button>
+        </div>
+
+        <footer class="app-footer">
+            <span id="task-count" class="footer-count">0 tâche(s) restante(s)</span>
+            <button type="button" id="clear-completed" class="footer-action">Supprimer les terminées</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
